@@ -1,10 +1,11 @@
 # Plné 3D sošky — Blender (příští vydání)
 
 Zatím prázdné. Sem patří zdrojové soubory `.blend` plných sošek zvířat
-(`karel.blend`, `pogo.blend`, …), až se budou dělat.
+(`pogo.blend`, `avala.blend`, …), až se budou dělat.
+Karel už sošku má — dělá se kódem v `scripts/3d/karel.ts`, ne v Blenderu.
 
 Postup, rozměry a pravidla jsou v [`docs/3D.md`](../../docs/3D.md), oddíl
-**Plné 3D sošky (příští vydání)**. Ve zkratce:
+**Další sošky (příští vydání)**. Ve zkratce:
 
 - podklad: `out/3d/<id>-silhouette.svg` (`npm run models`), rozměry v mm;
 - tvary podle `src/art/karel/AnimalSvg.tsx` a čísel v `src/art/karel/anatomy.ts`;

@@ -7,7 +7,7 @@ description: Tisková výroba hry Než přijde zima — rozměry, spadávka, zá
 
 - Podrobný návod: `docs/TISK.md` (papír, řezání, deska z A3, rozpis ceny) a `docs/3D.md` (figurky, slicer, M600).
 - `npm run print` → `out/print/*.pdf` + `README.txt`; skript kontroluje rozměr každé strany a spadne při odchylce.
-- `npm run models` → `out/3d/*.stl` (siluety z `src/art/karel/anatomy.ts`, tvary žetonů z `shapePath` v `src/art/icons/Icons.tsx`).
+- `npm run models` → `out/3d/*.stl` (siluety z `src/art/karel/anatomy.ts`, tvary žetonů z `shapePath` v `src/art/icons/Icons.tsx`). Plná soška Karla: `scripts/3d/karel.ts` → `out/3d/sosky/`.
 
 ## Rozměry
 

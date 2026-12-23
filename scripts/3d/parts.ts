@@ -105,15 +105,19 @@ function slotCut(): Manifold {
   return ext(box, BASE.slotDepth + 1, BASE.h - BASE.slotDepth);
 }
 
-/** Kulatý podstavec s drážkou a plastickou značkou hráče. */
-export function animalBase(id: AnimalId, ring = true): Manifold {
+/** Plný kotouč podstavce bez drážky a značky. */
+export function baseDisc(): Manifold {
   const { Manifold } = W();
-  const m = ANIMAL_DEFS[id].marker;
   const R = BASE.d / 2;
   // spodní hrana sražená 0,4 mm proti „sloní noze" první vrstvy
-  const disc = Manifold.union([Manifold.cylinder(0.4, R - 0.4, R, SEG), Manifold.cylinder(BASE.h - 0.4, R, R, SEG).translate([0, 0, 0.4])]);
+  return Manifold.union([Manifold.cylinder(0.4, R - 0.4, R, SEG), Manifold.cylinder(BASE.h - 0.4, R, R, SEG).translate([0, 0, 0.4])]);
+}
+
+/** Kulatý podstavec s drážkou a plastickou značkou hráče. */
+export function animalBase(id: AnimalId, ring = true): Manifold {
+  const m = ANIMAL_DEFS[id].marker;
   const motif = ext(markerMotif(m.shape, m.numeral, ring), BASE.emboss, BASE.h);
-  return disc.add(motif).subtract(slotCut());
+  return baseDisc().add(motif).subtract(slotCut());
 }
 
 /** Podlouhlý podstavec (stadion) pro skupinové figurky — husy, kolečko. */
