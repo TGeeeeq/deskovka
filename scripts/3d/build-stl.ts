@@ -24,6 +24,7 @@ import {
   wheelbarrowSilhouette,
   workCube,
 } from "./parts";
+import { karelBody, karelStatue, karelStatueSolid, karelStatueWithTab } from "./karel";
 import { animalSilhouette, silhouetteSvg, thinArea } from "./silhouette";
 import { copies, plate, writeStl } from "./stl";
 import { getWasm, W } from "./wasm";
@@ -52,7 +53,7 @@ function save(name: string, m: Manifold) {
  *  tiskne slicer pomaleji (minimální čas vrstvy), skutečný čas řekne slicer.
  *  `fill` = podíl objemu, který se opravdu vytiskne (stěny + výplň). */
 function profileOf(file: string): { layer: number; fill: number } {
-  if (/-figure|figurky|doplnky/.test(file)) return { layer: 0.12, fill: 0.75 };
+  if (/-figure|figurky|doplnky|soska/.test(file)) return { layer: 0.12, fill: 0.75 };
   if (/stojan/.test(file)) return { layer: 0.2, fill: 0.35 };
   if (/prace/.test(file)) return { layer: 0.2, fill: 0.6 };
   return { layer: 0.2, fill: 0.9 };
@@ -124,6 +125,16 @@ async function main() {
   save("husy-base.stl", husyBase);
   save("lucinka-token.stl", lucinka);
 
+  // --- Karel jako plná soška
+  const karel = karelBody();
+  const parts = karelStatue(karel);
+  save("sosky/karel-soska.stl", karelStatueSolid(karel));
+  save("sosky/karel-soska-cep.stl", karelStatueWithTab(karel));
+  save("sosky/karel-soska-barva-1-tmava.stl", parts.dark);
+  save("sosky/karel-soska-barva-2-svetla.stl", parts.light);
+  save("sosky/karel-soska-barva-3-podstavec.stl", parts.base);
+  save("sosky/karel-soska-barva-4-znacka.stl", parts.marker);
+
   // --- tiskové desky 220 × 220 mm
   save("plates/figurky-plate.stl", plate(figsSlot));
   save("plates/figurky-bez-podstavce-plate.stl", plate(figs));
@@ -137,7 +148,7 @@ async function main() {
   // --- souhrn
   const summary = rows.map((r) => ({ ...r, volume: Math.round(r.volume), odhad: estimate(r.volume, r.file) }));
   writeFileSync(join(OUT, "souhrn.json"), JSON.stringify({ vygenerovano: new Date().toISOString(), baseColorChangeMm: BASE.h, soubory: summary }, null, 2));
-  const wide = 34;
+  const wide = 42;
   console.log(`${"soubor".padEnd(wide)} ${"rozměr mm".padEnd(18)} ${"objem".padStart(7)}  odhad`);
   for (const r of summary) {
     console.log(
